@@ -51,10 +51,23 @@ export function isCastRecording(rg, showTitles, creators) {
   return false;
 }
 
+/** Second check once year and kind are known: drops same-name albums that predate the show or are unrelated films. */
+export function keepRecording(rec, show) {
+  const creators = [...(show.music || []), ...(show.lyrics || [])].map(p => norm(p.name || p)).filter(Boolean);
+  const artist = norm(rec.artist || "");
+  const creatorHit = creators.some(c => artist.includes(c));
+  const title = String(rec.title || "");
+  const castSignal = /cast|company|ensemble|broadway|west end|london|revival|musical|studio|concept|workshop|demo/i.test(`${title} ${rec.artist || ""}`);
+  const year = +(String(rec.date || rec.year || "")).slice(0, 4);
+  if (show.year && year && year < show.year - 2 && !creatorHit && !/concept|demo|workshop/i.test(title)) return false;
+  if (rec.kind === "Film / TV" && !creatorHit && !castSignal) return false;
+  return true;
+}
+
 /** A short label for the kind of recording, from its title and artist. */
 export function kindOf(title, artist = "") {
   const s = `${title} ${artist}`.toLowerCase();
-  if (/motion picture|film|movie|from the (netflix|amazon|hbo|disney|apple)|television|tv (cast|soundtrack)/.test(s)) return "Film / TV";
+  if (/motion picture|film|movie|from the (netflix|amazon|hbo|disney|apple)|television|tv (cast|soundtrack)|series soundtrack|live!? in hd|nbc|abc|fox live/.test(s)) return "Film / TV";
   if (/studio cast/.test(s)) return "Studio cast";
   if (/concept/.test(s)) return "Concept album";
   if (/tour/.test(s)) return "Tour";
@@ -65,6 +78,7 @@ export function kindOf(title, artist = "") {
   if (/london|west end|uk cast|british/.test(s)) return "London / West End";
   if (/(german|japanese|korean|dutch|spanish|mexican|french|italian|swedish|danish|norwegian|polish|hungarian|vienna|wien|hamburg|tokyo|australian|canadian|israeli|czech|finnish|portuguese|brazil)/.test(s)) return "International";
   if (/revival/.test(s)) return "Revival";
+  if (/\b(19|20)\d\d [a-z' .-]+ cast\b/.test(s) || /\b(paris|duisburg|rotterdam|amsterdam|stockholm|madrid|mexico|seoul|tokyo|berlin|stuttgart|oslo|copenhagen|helsinki|budapest|prague|warsaw|sydney|melbourne|toronto)\b/.test(s)) return "International";
   return "Other";
 }
 
@@ -76,6 +90,8 @@ async function searchShow(show) {
     const qs = [
       `releasegroup:"${esc(t)}" AND secondarytype:soundtrack`,
       `releasegroup:"${esc(t)}" AND releasegroup:(cast OR broadway OR london OR revival OR recording OR musical OR concept OR studio OR original OR tour)`,
+      `releasegroup:"${esc(t)}" AND artist:(cast OR broadway OR london OR company OR ensemble OR revival OR studio OR original)`,
+      `releasegroup:"${esc(t)}" AND comment:(cast OR broadway OR london OR revival OR studio OR concept OR tour OR film)`,
       ...creators.slice(0, 2).map(c => `releasegroup:"${esc(t)}" AND artist:"${esc(c)}"`),
     ];
     for (const q of qs) {

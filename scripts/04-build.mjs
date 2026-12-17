@@ -1,6 +1,8 @@
 // Step 4: join shows, recordings and people into the files the website reads.
 import fs from "node:fs";
 import path from "node:path";
+import { keepRecording } from "./02-mb.mjs";
+import { isStageWork } from "./01-wiki.mjs";
 import { SRC, OUT, readJSON, writeJSON, listJSON, norm, slugify, uniq, log } from "./lib/util.mjs";
 
 const CONFIG = readJSON(path.join(SRC, "config.json"));
@@ -39,7 +41,7 @@ export function majorAwards(show) {
 
 export function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
-  const shows = listJSON(path.join(SRC, "shows")).map(f => readJSON(f)).filter(s => s && !(OVR.hideShows || []).includes(s.slug));
+  const shows = listJSON(path.join(SRC, "shows")).map(f => readJSON(f)).filter(s => s && isStageWork(s) && !(OVR.hideShows || []).includes(s.slug));
   const recFiles = new Map(listJSON(path.join(SRC, "recordings")).map(f => [path.basename(f, ".json"), f]));
   const people = new Map(); // norm(name) -> {name, wiki, mbid, stage:[], recs:[]}
   const person = (name, extra = {}) => {
@@ -60,6 +62,7 @@ export function build() {
     for (const h of search?.hits || []) {
       const r = readJSON(recFiles.get(h.id) || "");
       const base = r || { id: h.id, title: h.title, date: h.date, artist: h.artist, credits: [], musicians: [] };
+      if (!(OVR.addRecordings?.[s.slug] || []).includes(base.id) && !keepRecording({ ...base, kind: base.kind }, s)) continue;
       recs.push({
         id: base.id, title: base.title || h.title,
         year: +((base.title || h.title || "").match(/\b(19[2-9]\d|20[0-4]\d)\b/)?.[1] || (base.date || h.date || "").slice(0, 4)) || null,

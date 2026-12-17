@@ -1,5 +1,6 @@
 // Step 1: find every show in the chosen Wikipedia categories and parse its article.
 // Output: data-src/shows/<slug>.json, one compact record per show. Unchanged articles are skipped.
+import fs from "node:fs";
 import path from "node:path";
 import { getJSON } from "./lib/http.mjs";
 import { SRC, readJSON, writeJSON, slugify, uniq, opts, log } from "./lib/util.mjs";
@@ -31,10 +32,20 @@ async function categoryMembers(cat, depth, seen = new Set()) {
   return out;
 }
 
+const NOT_SHOW_TITLE = /\((\d{4} )?(film|album|soundtrack|tv series|miniseries|song|novel|book|play|opera film|documentary|video game|concert|mixtape)\)$|mixtape|highlights from|in concert|dream cast|staged concert/i;
+
+/** A stage musical (or opera / rock opera with a stage life), not a film, album or concert of one. */
+export function isStageWork(rec) {
+  if (NOT_SHOW_TITLE.test(rec.wiki || "")) return false;
+  if (rec.box === "musical") return true;
+  return (rec.cats || []).some(c => /^\d{4} (musicals|operas|rock operas)$/i.test(c)) && rec.box !== "film" && rec.box !== "album";
+}
+
 export function parseArticle(title, wikitext, meta = {}) {
   const text = wikitext;
   const cats = uniq([...text.matchAll(/\[\[\s*Category\s*:\s*([^\]|]+)/gi)].map(m => m[1].trim()));
   const box = template(text, /\{\{\s*Infobox[ _](musical|opera|album|play)/i) || {};
+  const boxKind = (text.match(/\{\{\s*Infobox[ _](musical|opera|album|play|film|television|concert tour)/i)?.[1] || "").toLowerCase().replace("television", "film");
   const name = plain(box.name || "") || title.replace(/\s*\((musical|opera|album|rock opera|song cycle|play)[^)]*\)\s*$/i, "");
 
   // Year of first production: "1981 musicals" category, else first year mentioned in the infobox productions.
@@ -64,7 +75,7 @@ export function parseArticle(title, wikitext, meta = {}) {
   const productions = plain(box.productions || "").split("\n").filter(Boolean).slice(0, 30);
   const basis = plain(box.basis || "");
   return {
-    title: name, wiki: title, year, cats,
+    title: name, wiki: title, year, cats, box: boxKind,
     music, lyrics, book, basis, productions,
     casts, awards,
     wd: meta.wd || null, poster: meta.poster || null, revid: meta.revid || null,
@@ -180,8 +191,10 @@ export async function run(o = opts()) {
         const rec = parseArticle(p.title, wt, { wd: p.pageprops?.wikibase_item, poster: p.pageimage || null, revid: p.revisions[0].revid });
         const original = batch.find(t => t === p.title) ?? stale.find(t => revs.get(t) === p.revisions[0].revid) ?? p.title;
         rec.tags = tagged.get(original) || tagged.get(p.title) || [];
-        // Rock operas by bands and similar albums: keep only stage works (an infobox musical or a musicals category).
-        if (rec.tags.every(t => t === "Concept / studio") && !/\{\{\s*Infobox[ _]musical/i.test(wt) && !rec.cats.some(c => /musicals\b/i.test(c))) {
+        // Films, albums and concerts of a show, and band rock operas: keep only stage works.
+        const conceptOnly = rec.tags.every(t => t === "Concept / studio") && rec.box !== "musical" && !rec.cats.some(c => /musicals\b/i.test(c));
+        if (conceptOnly || !isStageWork(rec)) {
+          const old = index[original]?.slug; if (old) fs.rmSync(path.join(SHOWS, old + ".json"), { force: true });
           index[original] = { slug: null, revid: p.revisions[0].revid, skipped: true }; continue;
         }
         const slug = index[original]?.slug || uniqueSlug(rec.title, rec.year, index);
