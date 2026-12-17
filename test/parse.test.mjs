@@ -112,6 +112,11 @@ test("recording matching", () => {
   assert.ok(!isCastRecording(rg("Company: Karaoke Tracks", "Backing Band", []), t, c));
   assert.ok(titleMatches("The Phantom of the Opera (Original London Cast)", ["The Phantom of the Opera"]));
   assert.ok(titleMatches("Phantom of the Opera", ["The Phantom of the Opera"]));
+  assert.ok(!titleMatches("13人の麗しきケダモノ ORIGINAL SOUNDTRACK", ["13"]));
+  assert.ok(!titleMatches("Hero (Original Soundtrack)", ["!HERO"]));
+  assert.ok(titleMatches("Les Miserables (Original London Cast)", ["Les Misérables"]));
+  assert.ok(titleMatches("Oklahoma! (2019 Broadway Cast Recording)", ["Oklahoma!"]));
+  assert.ok(titleMatches("& Juliet (Original Broadway Cast Recording)", ["& Juliet"]));
 });
 
 test("recording kinds", () => {

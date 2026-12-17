@@ -3,9 +3,7 @@
   {"category": "Category:Broadway musicals", "tag": "Broadway", "depth": 1},
   {"category": "Category:West End musicals", "tag": "West End", "depth": 1},
   {"category": "Category:Off-Broadway musicals", "tag": "Off-Broadway", "depth": 1},
-  {"category": "Category:Rock operas", "tag": "Concept / studio", "depth": 0},
-  {"category": "Category:Concept musicals", "tag": "Concept / studio", "depth": 0},
-  {"category": "Category:Song cycles", "tag": "Concept / studio", "depth": 0}
+  {"category": "Category:Rock operas", "tag": "Concept / studio", "depth": 0}
  ],
  "skipSubcategories": ["albums", "songs", "films", "characters", "productions by", "awards", "television", "video games"],
  "skipTitles": ["^List of", "^Lists of", "Tony Award", "discography", "\\(song\\)$", "\\(album\\)$", "\\(film\\)$"],

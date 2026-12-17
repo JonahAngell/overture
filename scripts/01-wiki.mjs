@@ -154,7 +154,7 @@ export async function run(o = opts()) {
   for (const t of CONFIG.extraTitles) tagged.set(t.title, uniq([...(tagged.get(t.title) || []), ...t.tags]));
 
   let titles = [...tagged.keys()].sort();
-  if (o.only) titles = titles.filter(t => t.toLowerCase().includes(o.only.toLowerCase()));
+  if (o.only) { const want = o.only.toLowerCase().split(",").map(x => x.trim()).filter(Boolean); titles = titles.filter(t => want.some(w => t.toLowerCase().includes(w))); }
   titles = titles.slice(0, o.limit);
   log(`${titles.length} shows to check`);
 
@@ -164,9 +164,10 @@ export async function run(o = opts()) {
     const batch = titles.slice(i, i + 50);
     const revs = await fetchRevids(batch);
     const stale = batch.filter(t => !index[t] || index[t].revid !== revs.get(t));
+    const keep = t => index[t] && !index[t].skipped;
     skipped += batch.length - stale.length;
     // Keep tags current even when the article did not change.
-    for (const t of batch.filter(t => !stale.includes(t))) {
+    for (const t of batch.filter(t => !stale.includes(t) && keep(t))) {
       const f = path.join(SHOWS, index[t].slug + ".json");
       const rec = readJSON(f);
       if (rec && rec.tags?.join() !== tagged.get(t).join()) { rec.tags = tagged.get(t); writeJSON(f, rec); }
@@ -179,6 +180,10 @@ export async function run(o = opts()) {
         const rec = parseArticle(p.title, wt, { wd: p.pageprops?.wikibase_item, poster: p.pageimage || null, revid: p.revisions[0].revid });
         const original = batch.find(t => t === p.title) ?? stale.find(t => revs.get(t) === p.revisions[0].revid) ?? p.title;
         rec.tags = tagged.get(original) || tagged.get(p.title) || [];
+        // Rock operas by bands and similar albums: keep only stage works (an infobox musical or a musicals category).
+        if (rec.tags.every(t => t === "Concept / studio") && !/\{\{\s*Infobox[ _]musical/i.test(wt) && !rec.cats.some(c => /musicals\b/i.test(c))) {
+          index[original] = { slug: null, revid: p.revisions[0].revid, skipped: true }; continue;
+        }
         const slug = index[original]?.slug || uniqueSlug(rec.title, rec.year, index);
         rec.slug = slug;
         writeJSON(path.join(SHOWS, slug + ".json"), rec);
@@ -193,7 +198,7 @@ export async function run(o = opts()) {
 }
 
 function uniqueSlug(title, year, index) {
-  const taken = new Set(Object.values(index).map(v => v.slug));
+  const taken = new Set(Object.values(index).map(v => v.slug).filter(Boolean));
   let s = slugify(title);
   if (taken.has(s)) s = slugify(`${title} ${year || ""}`);
   let n = 2, base = s;

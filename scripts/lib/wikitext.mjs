@@ -210,7 +210,8 @@ export function creditNames(value) {
   const text = plain(raw)
     .split(/\n|,|;|\s+&\s+|\s+and\s+/i)
     .map(s => s.replace(/\(.*?\)/g, "").replace(/^(music|lyrics|book|by)\s*(and lyrics)?\s*(by)?\s*:?/i, "").trim())
-    .filter(s => s && s.length < 50 && !/^(various|see below|uncredited|additional|others?)$/i.test(s));
+    .filter(s => s && s.length < 50 && !/:/.test(s) && !/^(various|see below|uncredited|additional|others?|various artists|traditional)$/i.test(s)
+      && !/^(arranged|additional|orchestrat|adapted|based|original|new|music|lyrics|songs?|with|from|featuring)\b/i.test(s));
   return text.map(t => {
     const l = ls.find(x => x.text === t || x.target === t);
     return l ? { name: l.text, wiki: l.target } : { name: t };

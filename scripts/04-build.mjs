@@ -61,7 +61,8 @@ export function build() {
       const r = readJSON(recFiles.get(h.id) || "");
       const base = r || { id: h.id, title: h.title, date: h.date, artist: h.artist, credits: [], musicians: [] };
       recs.push({
-        id: base.id, title: base.title || h.title, year: +(base.date || h.date || "").slice(0, 4) || null,
+        id: base.id, title: base.title || h.title,
+        year: +((base.title || h.title || "").match(/\b(19[2-9]\d|20[0-4]\d)\b/)?.[1] || (base.date || h.date || "").slice(0, 4)) || null,
         kind: base.kind || "Other", artist: base.artist || h.artist,
         amazon: OVR.amazon?.[base.id] || base.link?.amazon || null, apple: base.link?.apple || null, spotify: base.link?.spotify || null,
         tracks: base.tracks || 0, credits: (base.credits || []).map(c => ({ name: c.name, n: c.n, roles: c.roles })),

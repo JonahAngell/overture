@@ -15,7 +15,15 @@ const NOT_CAST = /\b(karaoke|instrumental|tribute|piano|lullab|for kids|jazz ver
 const esc = s => s.replace(/([+\-!(){}[\]^"~*?:\\/]|&&|\|\|)/g, "\\$1");
 
 /** Does a release group title belong to this show title? */
+const loose = s => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/&/g, " and ")
+  .replace(/[\s:;,.\-–—()\[\]/"'*]+/g, " ").trim().replace(/^the /, "");
+
 export function titleMatches(rgTitle, showTitles) {
+  const raw = loose(rgTitle);
+  // The album title must begin with the show title exactly (symbols and scripts included),
+  // and the next character must not continue a word ("13人…", "Company Flow").
+  if (!showTitles.some(s => { const n = loose(s); return n && raw.startsWith(n) && !/^[\p{L}\p{N}]/u.test(raw.slice(n.length)); })) return false;
   const t = norm(rgTitle).replace(/^the /, "");
   return showTitles.some(s => {
     const n = norm(s).replace(/^the /, "");
@@ -142,7 +150,7 @@ async function recordingDetail(rgId) {
 
 export async function run(o = opts()) {
   let shows = listJSON(path.join(SRC, "shows")).map(f => readJSON(f)).filter(Boolean);
-  if (o.only) shows = shows.filter(s => s.title.toLowerCase().includes(o.only.toLowerCase()));
+  if (o.only) { const want = o.only.toLowerCase().split(",").map(x => x.trim()).filter(Boolean); shows = shows.filter(s => want.some(w => s.title.toLowerCase().includes(w))); }
   // Most-decorated shows first, so a partial run still covers the shows people look for most.
   shows.sort((a, b) => b.awards.filter(x => x.won).length - a.awards.filter(x => x.won).length || (b.year || 0) - (a.year || 0));
   shows = shows.slice(0, o.limit);
