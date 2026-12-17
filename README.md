@@ -10,7 +10,7 @@ The site in `site/` is static. A GitHub Action (`.github/workflows/refresh-data.
 |---|---|---|---|
 | 1 | `scripts/01-wiki.mjs` | Wikipedia | Every page in the Broadway, West End and Off-Broadway musical categories (plus rock operas, concept musicals and song cycles). Parses infobox credits, cast tables for every production listed, award tables and categories (genre, source material, setting). Skips articles that haven't changed. |
 | 2 | `scripts/02-mb.mjs` | MusicBrainz | All albums matching each show: Broadway, London, revival, tour, studio, concept, concert, film and international recordings. Lists everyone credited as a singer or performer. |
-| 3 | `scripts/03-links.mjs` | Apple's catalog + Odesli | Finds the exact Apple Music album by barcode (or by title), then asks Odesli for the matching Amazon Music album link. |
+| 3 | `scripts/03-links.mjs` | Apple's catalog | Finds the exact Apple Music album by barcode (or by title). The site's Amazon button opens `album.link/<Apple URL>`, Songlink's public page for that exact album, which has an Amazon Music button. |
 | 4 | `scripts/04-build.mjs` | — | Writes `site/data/`: an index, one file per show and one per performer. |
 
 The first full run takes several hours because MusicBrainz allows one request per second and Apple about 20 per minute. Each run stops after its time budget (5 hours by default) and saves its progress, and the daily schedule picks up where it left off. Once the catalog is complete, a daily run only rechecks articles that changed, searches each show again every 30 days, and retries missing links.
@@ -18,7 +18,7 @@ The first full run takes several hours because MusicBrainz allows one request pe
 ## Setup
 
 1. **Netlify:** Add new site → Import an existing project → GitHub → choose `overture`. Netlify reads `netlify.toml` (publish folder `site`, nothing to build). Deploy.
-2. **Amazon links (recommended):** Odesli requires an API key. Email developers@song.link to request a free one, then add it in GitHub → repo Settings → Secrets and variables → Actions → New repository secret, named `ODESLI_API_KEY`. Without the key, the site still shows Apple links, and its Amazon buttons fall back to an Amazon Music search.
+2. **Amazon links:** Nothing to set up. Songlink retired its public API on July 31, 2026, so the Amazon button goes through Songlink's public album page instead, one extra tap. To make a button go straight to Amazon, pin the link in `data-src/overrides.json` (see below). If Songlink ever approves partner access, add the key as the `ODESLI_API_KEY` Actions secret and direct links fill in automatically.
 3. **Run the data now:** GitHub → Actions → Refresh catalog data → Run workflow. Optional inputs:
    - `limit`: process only this many shows (good for a quick test).
    - `only`: process only shows whose title contains this text.
@@ -48,5 +48,5 @@ node scripts/run-all.mjs --limit 10 --hours 0.5   # a small real run (needs netw
 
 - Show data: Wikipedia, CC BY-SA.
 - Recordings and credits: MusicBrainz, CC0.
-- Streaming links: Apple iTunes Search API and Odesli.
+- Streaming links: Apple iTunes Search API; album.link pages by Songlink.
 - Cover tiles are original decorative art. Real posters are linked on Wikipedia, not copied.

@@ -68,13 +68,16 @@ export function build() {
         year: +((base.title || h.title || "").match(/\b(19[2-9]\d|20[0-4]\d)\b/)?.[1] || (base.date || h.date || "").slice(0, 4)) || null,
         kind: base.kind || "Other", artist: base.artist || h.artist,
         amazon: OVR.amazon?.[base.id] || base.link?.amazon || null, apple: base.link?.apple || null, spotify: base.link?.spotify || null,
+        // album.link's public page for this exact album lists its Amazon Music link (no API involved).
+        via: !(OVR.amazon?.[base.id] || base.link?.amazon) && (base.link?.apple || base.link?.spotify)
+          ? "https://album.link/" + (base.link.apple || base.link.spotify).replace(/[?&]uo=\d+/, "") : null,
         tracks: base.tracks || 0, credits: (base.credits || []).map(c => ({ name: c.name, n: c.n, roles: c.roles })),
         musicians: (base.musicians || []).length, pending: !r,
       });
     }
     recs.sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || (a.year || 9999) - (b.year || 9999));
     recCount += recs.length;
-    amazonCount += recs.filter(r => r.amazon).length;
+    amazonCount += recs.filter(r => r.amazon || r.via).length;
 
     // Who sings on any recording of this show.
     const onRec = new Map();
@@ -83,7 +86,7 @@ export function build() {
       if (!onRec.has(k)) onRec.set(k, []);
       onRec.get(k).push(r.id);
       const p = person(c.name, { mbid: c.mbid });
-      p?.recs.push({ s: s.slug, t: s.title, r: r.id, rt: r.title, y: r.year, k: r.kind, n: c.n, a: r.amazon });
+      p?.recs.push({ s: s.slug, t: s.title, r: r.id, rt: r.title, y: r.year, k: r.kind, n: c.n, a: r.amazon, v: r.via });
     }
 
     const casts = s.casts.map(pr => ({
@@ -109,7 +112,7 @@ export function build() {
     });
     index.push({
       id: s.slug, t: s.title, y: s.year, v: s.tags, g: f.g, b: f.basis, st: f.setting, c: composers, aw,
-      nr: recs.length, na: recs.filter(r => r.amazon).length, p: topNames,
+      nr: recs.length, na: recs.filter(r => r.amazon || r.via).length, p: topNames,
       wins: s.awards.filter(a => a.won).length,
     });
   }

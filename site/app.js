@@ -52,6 +52,7 @@ const amazonSearch = (title) => `https://music.amazon.com/search/${enc(title.rep
 function listenButtons(r, showTitle) {
   const out = [];
   if (r.amazon) out.push(`<a class="btn solid small" href="${esc(r.amazon)}" target="_blank" rel="noopener">Amazon Music ›</a>`);
+  else if (r.via) out.push(`<a class="btn solid small" href="${esc(r.via)}" target="_blank" rel="noopener" title="Opens this exact album on album.link; tap Amazon Music there">Amazon Music ›</a>`);
   else out.push(`<a class="btn small" href="${esc(amazonSearch(r.title && !r.title.toLowerCase().startsWith(showTitle.toLowerCase().slice(0, 6)) ? showTitle + " " + r.title : r.title || showTitle))}" target="_blank" rel="noopener" title="No direct album link yet">Search Amazon</a>`);
   if (r.apple) out.push(`<a class="btn small" href="${esc(r.apple)}" target="_blank" rel="noopener">Apple</a>`);
   return out.join("");
@@ -107,7 +108,7 @@ function renderBrowse() {
       <span>${list.length.toLocaleString()} show${list.length === 1 ? "" : "s"}</span>${pills}
       ${pills || st.amazon ? `<button class="linkbtn" id="clr">Clear all</button>` : ""}
       <div class="tools">
-        <label><input type="checkbox" id="amz" ${st.amazon ? "checked" : ""}> Direct Amazon links only</label>
+        <label><input type="checkbox" id="amz" ${st.amazon ? "checked" : ""}> Has an Amazon link</label>
         <select id="sort" aria-label="Sort">
           ${[["new", "Newest"], ["old", "Oldest"], ["az", "Title A–Z"], ["recs", "Most recordings"], ["awards", "Most awards"]].map(([v, l]) => `<option value="${v}" ${st.sort === v ? "selected" : ""}>${l}</option>`).join("")}
         </select>
@@ -193,7 +194,7 @@ async function renderQuick() {
     </div>
     <div>
       <h3 style="font-size:26px;color:var(--gold2)">Listen</h3>
-      <p class="note">${s.recordings.length ? `${s.recordings.length} recording${s.recordings.length === 1 ? "" : "s"}${s.recordings.length > 6 ? ", first 6 shown" : ""}` : "No recordings found yet."}</p>
+      <p class="note">Amazon buttons open the exact album on album.link; tap Amazon Music there. ${s.recordings.length ? `${s.recordings.length} recording${s.recordings.length === 1 ? "" : "s"}${s.recordings.length > 6 ? ", first 6 shown" : ""}` : "No recordings found yet."}</p>
       ${top.map(r => recRow(r, s, false)).join("")}
     </div></div>`;
 }
@@ -280,7 +281,7 @@ async function renderPerson(id) {
       <tbody>${rows.map(r => `<tr>
         <td><a href="#/show/${enc(r.s)}">${esc(r.t)}</a></td>
         <td>${r.stage.length ? r.stage.map(x => `${esc(x.role)} <span class="muted">· ${esc(x.prod)}</span>`).join("<br>") : `<span class="norec">Not in Wikipedia's cast table</span>`}</td>
-        <td>${r.recs.length ? r.recs.map(x => `<span class="onrec">♪</span> ${esc(x.rt)}${x.y ? ` <span class="muted">(${x.y})</span>` : ""} ${x.a ? `<a href="${esc(x.a)}" target="_blank" rel="noopener">Amazon ›</a>` : ""}`).join("<br>") : `<span class="norec">Not credited on any recording</span>`}</td>
+        <td>${r.recs.length ? r.recs.map(x => `<span class="onrec">♪</span> ${esc(x.rt)}${x.y ? ` <span class="muted">(${x.y})</span>` : ""} ${x.a || x.v ? `<a href="${esc(x.a || x.v)}" target="_blank" rel="noopener">Amazon ›</a>` : ""}`).join("<br>") : `<span class="norec">Not credited on any recording</span>`}</td>
       </tr>`).join("")}</tbody></table></div>
   </div>`;
   window.scrollTo(0, 0);
@@ -362,7 +363,7 @@ window.addEventListener("hashchange", route);
     return;
   }
   const m = DB.meta;
-  $("#stats").textContent = `${m.shows.toLocaleString()} shows · ${m.recordings.toLocaleString()} recordings · ${m.amazon.toLocaleString()} direct Amazon links · ${m.people.toLocaleString()} performers`;
+  $("#stats").textContent = `${m.shows.toLocaleString()} shows · ${m.recordings.toLocaleString()} recordings · ${m.amazon.toLocaleString()} albums with an Amazon link · ${m.people.toLocaleString()} performers`;
   $("#built").textContent = `Catalog updated ${new Date(m.built).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}.`;
   route();
 })();

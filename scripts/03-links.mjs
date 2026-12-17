@@ -1,5 +1,7 @@
 // Step 3: turn each recording into a direct Amazon Music album link.
-// Barcode -> Apple's catalog (exact match), else Apple search by title; then Odesli maps the Apple album to Amazon Music.
+// Barcode -> Apple's catalog (exact match), else Apple search by title.
+// The site sends each album's Amazon button through album.link/<Apple URL>, whose public page lists the exact Amazon Music album.
+// (Odesli's public API was retired on 2026-07-31; the ODESLI_API_KEY path below only runs for allowlisted partners.)
 // Results are stored in the recording file as rec.link = {apple, amazon, spotify, checked, how}.
 import path from "node:path";
 import { getJSON } from "./lib/http.mjs";
@@ -56,7 +58,7 @@ export async function run(o = opts()) {
     return false;
   }).sort(([, a], [, b]) => (a.link ? 1 : 0) - (b.link ? 1 : 0) || String(b.date).localeCompare(String(a.date)))
     .slice(0, o.limit);
-  log(`links · ${todo.length} recordings to look up${KEY ? "" : " (no ODESLI_API_KEY: Apple links only, Amazon falls back to search)"}`);
+  log(`links · ${todo.length} recordings to look up${KEY ? "" : " (Amazon buttons go through album.link)"}`);
 
   let found = 0, n = 0;
   for (const [f, rec] of todo) {
