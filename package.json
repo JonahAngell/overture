@@ -1,0 +1,13 @@
+{
+  "name": "overture",
+  "private": true,
+  "type": "module",
+  "description": "Art deco browser for musical theatre cast recordings",
+  "scripts": {
+    "data": "node scripts/run-all.mjs --hours 5",
+    "build-data": "node scripts/04-build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "serve": "npx --yes serve site"
+  },
+  "engines": { "node": ">=20" }
+}

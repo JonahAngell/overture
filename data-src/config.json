@@ -1,0 +1,33 @@
+{
+ "categories": [
+  {"category": "Category:Broadway musicals", "tag": "Broadway", "depth": 1},
+  {"category": "Category:West End musicals", "tag": "West End", "depth": 1},
+  {"category": "Category:Off-Broadway musicals", "tag": "Off-Broadway", "depth": 1},
+  {"category": "Category:Rock operas", "tag": "Concept / studio", "depth": 0},
+  {"category": "Category:Concept musicals", "tag": "Concept / studio", "depth": 0},
+  {"category": "Category:Song cycles", "tag": "Concept / studio", "depth": 0}
+ ],
+ "skipSubcategories": ["albums", "songs", "films", "characters", "productions by", "awards", "television", "video games"],
+ "skipTitles": ["^List of", "^Lists of", "Tony Award", "discography", "\\(song\\)$", "\\(album\\)$", "\\(film\\)$"],
+ "extraTitles": [],
+ "majorAwards": [
+  {"key": "Tony: Best Musical", "award": "^Tony", "category": "^Best Musical$"},
+  {"key": "Tony: Best Revival", "award": "^Tony", "category": "Best (Revival of a Musical|Musical Revival|Revival \\(Musical\\))"},
+  {"key": "Tony: Best Score", "award": "^Tony", "category": "Best (Original )?Score|Best Composer"},
+  {"key": "Olivier: Best New Musical", "award": "Olivier", "category": "Best (New )?Musical$"},
+  {"key": "Olivier: Best Revival", "award": "Olivier", "category": "Best Musical Revival|Outstanding Musical Production"},
+  {"key": "Grammy: Musical Theater Album", "award": "Grammy", "category": "Musical (Theater|Show) Album|Cast Show Album"},
+  {"key": "Drama Desk: Outstanding Musical", "award": "Drama Desk", "category": "Outstanding (New )?Musical$"},
+  {"key": "Obie Award", "award": "Obie", "category": "."},
+  {"key": "Pulitzer Prize for Drama", "award": "Pulitzer", "category": "."}
+ ],
+ "awardCategories": {
+  "Pulitzer Prize for Drama-winning works": "Pulitzer Prize for Drama",
+  "Pulitzer Prize for Drama–winning works": "Pulitzer Prize for Drama",
+  "Tony Award-winning musicals": "Tony winner",
+  "Tony Award–winning musicals": "Tony winner",
+  "Laurence Olivier Award-winning musicals": "Olivier winner",
+  "Laurence Olivier Award–winning musicals": "Olivier winner",
+  "Grammy Award for Best Musical Theater Album": "Grammy: Musical Theater Album"
+ }
+}

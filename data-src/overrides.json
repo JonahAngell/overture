@@ -1,0 +1,7 @@
+{
+ "_help": "Hand corrections. excludeRecordings: MusicBrainz release-group ids wrongly matched to a show. addRecordings: {show-slug: [release-group ids]}. amazon: {release-group id: 'https://music.amazon.com/albums/...'} to pin a link. hideShows: show slugs to drop.",
+ "excludeRecordings": [],
+ "addRecordings": {},
+ "amazon": {},
+ "hideShows": []
+}

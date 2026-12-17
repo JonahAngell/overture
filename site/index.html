@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overture · Cast recordings</title>
+<meta name="description" content="Browse musical theatre cast recordings by show, composer, performer, year and award, and open them on Amazon Music.">
+<meta name="theme-color" content="#0c1311">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c1311'/%3E%3Cpath d='M16 26L4 8M16 26L10 6M16 26V5M16 26L22 6M16 26L28 8' stroke='%23d9b25a' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <svg class="rays" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="#d9b25a" stroke-width=".6" fill="none"><path d="M200 100L0 0M200 100L50 0M200 100L100 0M200 100L150 0M200 100L200 0M200 100L250 0M200 100L300 0M200 100L350 0M200 100L400 0"/><path d="M140 100a60 60 0 0 1 120 0M110 100a90 90 0 0 1 180 0"/></g></svg>
+  <div class="wrap bar">
+    <a href="#/" class="brand"><h1>Overture</h1></a>
+    <div class="searchbox">
+      <input id="q" type="search" placeholder="Search shows and performers" aria-label="Search shows and performers" autocomplete="off">
+      <div id="results" class="results" role="listbox" hidden></div>
+    </div>
+  </div>
+  <p class="wrap stats" id="stats"></p>
+</header>
+<main id="view"></main>
+<footer class="wrap foot">
+  <p>Show facts and casts come from Wikipedia (CC BY-SA). Recordings and album credits come from MusicBrainz (CC0). Streaming links come from Apple's catalog and Odesli. Cover tiles are original decorative art; tap "Poster on Wikipedia" to see a show's real artwork.</p>
+  <p id="built"></p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

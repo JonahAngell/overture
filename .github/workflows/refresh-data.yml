@@ -1,0 +1,51 @@
+name: Refresh catalog data
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # daily; runs are short once the catalog is complete
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Time budget in hours (max 5.5)"
+        default: "5"
+      limit:
+        description: "Only this many shows (blank for all)"
+        default: ""
+      only:
+        description: "Only shows whose title contains this text"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect and build
+        env:
+          ODESLI_API_KEY: ${{ secrets.ODESLI_API_KEY }}
+          OVERTURE_UA: "OvertureCastRecordings/1.0 (https://github.com/${{ github.repository }})"
+        run: |
+          ARGS="--hours ${{ github.event.inputs.hours || '5' }}"
+          [ -n "${{ github.event.inputs.limit }}" ] && ARGS="$ARGS --limit ${{ github.event.inputs.limit }}"
+          [ -n "${{ github.event.inputs.only }}" ] && ARGS="$ARGS --only \"${{ github.event.inputs.only }}\""
+          eval node scripts/run-all.mjs $ARGS
+      - name: Save results
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "catalog-bot@users.noreply.github.com"
+          git add data-src site/data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -m "Catalog refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase -q -X ours || true
+          git push
