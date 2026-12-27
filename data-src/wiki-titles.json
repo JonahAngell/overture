@@ -1428,7 +1428,7 @@
  },
  "Charlie and the Chocolate Factory (musical)": {
   "slug": "charlie-and-the-chocolate-factory",
-  "revid": 1391007501
+  "revid": 1393400895
  },
  "Charlotte Sweet": {
   "slug": "charlotte-sweet",
@@ -4532,7 +4532,7 @@
  },
  "Mylo Xyloto": {
   "slug": null,
-  "revid": 1392636277,
+  "revid": 1393485662,
   "skipped": true
  },
  "Newsies (musical)": {
@@ -5568,7 +5568,7 @@
  },
  "Scrooge (musical)": {
   "slug": "scrooge",
-  "revid": 1379509107
+  "revid": 1393538429
  },
  "See America First": {
   "slug": "see-america-first",
@@ -5754,7 +5754,7 @@
  },
  "Sister Act (musical)": {
   "slug": "sister-act",
-  "revid": 1391554375
+  "revid": 1393499012
  },
  "Sinbad (1918 musical)": {
   "slug": "sinbad",
@@ -5802,7 +5802,7 @@
  },
  "Slam Frank": {
   "slug": "slam-frank",
-  "revid": 1392882885
+  "revid": 1393443224
  },
  "Sing for Your Supper (musical)": {
   "slug": "sing-for-your-supper",
@@ -5917,7 +5917,7 @@
  },
  "Starlight Express": {
   "slug": "starlight-express",
-  "revid": 1393070560
+  "revid": 1393423599
  },
  "Streets: A Rock Opera": {
   "slug": null,
@@ -6039,7 +6039,7 @@
  },
  "Sweeney Todd: The Demon Barber of Fleet Street": {
   "slug": "sweeney-todd",
-  "revid": 1387451857
+  "revid": 1393421697
  },
  "Sweet Smell of Success (musical)": {
   "slug": "sweet-smell-of-success",
@@ -6435,7 +6435,7 @@
  },
  "The Cradle Will Rock": {
   "slug": "the-cradle-will-rock",
-  "revid": 1385242174
+  "revid": 1393401506
  },
  "The Crimson Idol": {
   "slug": null,
@@ -6978,7 +6978,7 @@
  },
  "The Little Mermaid (musical)": {
   "slug": "the-little-mermaid",
-  "revid": 1389195040
+  "revid": 1393411358
  },
  "The Life (musical)": {
   "slug": "the-life",
@@ -8307,7 +8307,7 @@
  },
  "West Side Story": {
   "slug": "west-side-story",
-  "revid": 1391666800
+  "revid": 1393461623
  },
  "Where's Charley?": {
   "slug": "wheres-charley",
@@ -8674,5 +8674,9 @@
   "slug": null,
   "revid": 1392576922,
   "skipped": true
+ },
+ "What's It All About? Bacharach Reimagined": {
+  "slug": "whats-it-all-about-bacharach-reimagined",
+  "revid": 1393525872
  }
 }
