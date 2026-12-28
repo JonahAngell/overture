@@ -287,7 +287,7 @@
  },
  "A Night with Janis Joplin": {
   "slug": "a-night-with-janis-joplin",
-  "revid": 1392089089
+  "revid": 1393649579
  },
  "A Parisian Model": {
   "slug": "a-parisian-model",
@@ -404,7 +404,7 @@
  },
  "Ain't Too Proud": {
   "slug": "aint-too-proud",
-  "revid": 1387129906
+  "revid": 1393558470
  },
  "Abyssinia (1906 musical)": {
   "slug": "abyssinia-1906-musical",
@@ -524,7 +524,7 @@
  },
  "Annie (musical)": {
   "slug": "annie",
-  "revid": 1390249330
+  "revid": 1393670026
  },
  "American Idiot": {
   "slug": null,
@@ -636,11 +636,11 @@
  },
  "Assassins (musical)": {
   "slug": "assassins",
-  "revid": 1390971457
+  "revid": 1393696158
  },
  "Annie Get Your Gun (musical)": {
   "slug": "annie-get-your-gun",
-  "revid": 1390542310
+  "revid": 1393693978
  },
  "Aspects of Love": {
   "slug": "aspects-of-love",
@@ -1020,7 +1020,7 @@
  },
  "Beyond the Rainbow (musical)": {
   "slug": "aggiungi-un-posto-a-tavola",
-  "revid": 1384680907
+  "revid": 1393663049
  },
  "Big Fish (musical)": {
   "slug": "big-fish",
@@ -2096,7 +2096,7 @@
  },
  "Evita (musical)": {
   "slug": "evita",
-  "revid": 1393077683
+  "revid": 1393542698
  },
  "Fanny Brice": {
   "slug": null,
@@ -3792,7 +3792,7 @@
  },
  "Les Misérables: The Dream Cast in Concert": {
   "slug": null,
-  "revid": 1376246658,
+  "revid": 1393605699,
   "skipped": true
  },
  "Little Me (musical)": {
@@ -4871,7 +4871,7 @@
  },
  "Paddington: The Musical": {
   "slug": "paddington",
-  "revid": 1392836481
+  "revid": 1393700648
  },
  "Palmer Cox's Brownies": {
   "slug": "palmer-coxs-brownies",
@@ -5232,7 +5232,7 @@
  },
  "Repo! The Genetic Opera": {
   "slug": null,
-  "revid": 1384521551,
+  "revid": 1393605952,
   "skipped": true
  },
  "Remember the Future (Nektar album)": {
@@ -5917,7 +5917,7 @@
  },
  "Starlight Express": {
   "slug": "starlight-express",
-  "revid": 1393423599
+  "revid": 1393584440
  },
  "Streets: A Rock Opera": {
   "slug": null,
@@ -5930,7 +5930,7 @@
  },
  "Subways Are for Sleeping": {
   "slug": "subways-are-for-sleeping",
-  "revid": 1386817155
+  "revid": 1393619225
  },
  "Stop the World – I Want to Get Off": {
   "slug": "stop-the-world-i-want-to-get-off",
@@ -6973,7 +6973,7 @@
  },
  "The King and I (1999 film)": {
   "slug": null,
-  "revid": 1392283166,
+  "revid": 1393643385,
   "skipped": true
  },
  "The Little Mermaid (musical)": {
@@ -7560,7 +7560,7 @@
  },
  "The Silver Star (musical)": {
   "slug": "the-silver-star",
-  "revid": 1215613033
+  "revid": 1393701565
  },
  "The Sound of Rusic": {
   "slug": null,
@@ -7680,7 +7680,7 @@
  },
  "The Wall": {
   "slug": null,
-  "revid": 1392888054,
+  "revid": 1393667490,
   "skipped": true
  },
  "The Widow Jones": {
@@ -7857,7 +7857,7 @@
  },
  "The Wizard of Oz (2011 musical)": {
   "slug": "the-wizard-of-oz",
-  "revid": 1390111050
+  "revid": 1393666853
  },
  "Them (King Diamond album)": {
   "slug": null,
@@ -8334,7 +8334,7 @@
  },
  "West Side Story (1961 film)": {
   "slug": null,
-  "revid": 1390977120,
+  "revid": 1393578118,
   "skipped": true
  },
  "Welcome to the Club (musical)": {
@@ -8677,6 +8677,10 @@
  },
  "What's It All About? Bacharach Reimagined": {
   "slug": "whats-it-all-about-bacharach-reimagined",
-  "revid": 1393525872
+  "revid": 1393685495
+ },
+ "Imitation of Life (musical)": {
+  "slug": "imitation-of-life",
+  "revid": 1393654077
  }
 }
